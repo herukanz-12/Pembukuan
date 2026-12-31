@@ -182,7 +182,7 @@
         html body .bg-gradient-to-br.from-brand.w-10, html body .bg-gradient-to-br.from-brand.w-16 { box-shadow: var(--clay-warna-sm) !important; }
 
         /* Kartu berwarna */
-        html body .bg-digital-card, html body [class*="bg-[#0f172a]"], html body #alert-pajak,
+        html body .bg-digital-card, html body [class*="bg-[#0f172a]"],
         html body .bg-gradient-to-br.rounded-2xl.p-5 {
             box-shadow: var(--clay-warna) !important; border-color: transparent !important;
         }
@@ -386,12 +386,10 @@
                 <i class="fa-solid fa-chevron-right text-[10px]"></i>
             </button>
 
-            <!-- Peringatan pajak STNK & SIM -->
-            <div id="alert-pajak" class="hidden mb-4 p-4 bg-gradient-to-r from-red-600 to-rose-500 text-white rounded-2xl text-sm font-bold shadow-float flex items-center gap-3">
-                <span class="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center shrink-0 animate-pulse"><i class="fa-solid fa-triangle-exclamation"></i></span>
-                <div class="flex-1">
-                    <span id="alert-pajak-msg">Peringatan Pajak Aktif!</span>
-                </div>
+            <!-- Pengingat: SIM, STNK, dan sparepart -->
+            <div id="kartu-pengingat" class="hidden mb-4 bg-white dark:bg-cardDark rounded-[2rem] shadow-glass border border-slate-100 dark:border-white/5 p-4">
+                <h3 id="judul-pengingat" class="text-sm font-extrabold text-slate-800 dark:text-white px-1 mb-1">Pengingat</h3>
+                <div id="daftar-pengingat" class="divide-y divide-slate-100 dark:divide-white/5"></div>
             </div>
 
             <!-- Sapaan -->
@@ -822,7 +820,12 @@
 <div class="flex-1 min-w-0"><label for="out_servis_motor" class="block text-[13px] font-bold text-slate-800 dark:text-white">Servis motor</label>
 <select id="dompet_out_servis_motor" class="mt-0.5 -ml-1 max-w-full text-[11px] font-semibold bg-transparent text-slate-500 dark:text-slate-400 outline-none [&>option]:bg-white dark:[&>option]:bg-cardDark"><option value="cash">Cash</option><option value="gopay">Gopay</option><option value="gopay_driver">Gopay Driver</option><option value="bca">BCA</option></select></div>
 <div class="flex items-baseline gap-1 shrink-0"><span class="text-xs font-bold text-slate-400">Rp</span>
-<input type="number" inputmode="numeric" id="out_servis_motor" class="w-24 bg-transparent border-b border-slate-200 dark:border-white/10 focus:border-red-400 text-right p-0 pb-0.5 font-bold text-red-500 outline-none tabular-nums" placeholder="0"></div></div><input type="text" id="ket_out_servis_motor" class="mt-2 ml-12 w-[calc(100%-3rem)] bg-slate-50 dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-lg px-3 py-2 text-xs text-slate-800 dark:text-white outline-none focus:border-brand" placeholder="Keterangan (opsional)"></div><div class="py-3" style="display:none"><div class="flex items-center gap-3">
+<input type="number" inputmode="numeric" id="out_servis_motor" class="w-24 bg-transparent border-b border-slate-200 dark:border-white/10 focus:border-red-400 text-right p-0 pb-0.5 font-bold text-red-500 outline-none tabular-nums" placeholder="0"></div></div><input type="text" id="ket_out_servis_motor" class="mt-2 ml-12 w-[calc(100%-3rem)] bg-slate-50 dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-lg px-3 py-2 text-xs text-slate-800 dark:text-white outline-none focus:border-brand" placeholder="Keterangan (opsional)"></div><div class="py-3"><div class="flex items-center gap-3">
+<span class="w-9 h-9 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-gears text-sm"></i></span>
+<div class="flex-1 min-w-0"><label for="out_sparepart" class="block text-[13px] font-bold text-slate-800 dark:text-white">Beli sparepart</label>
+<select id="dompet_out_sparepart" class="mt-0.5 -ml-1 max-w-full text-[11px] font-semibold bg-transparent text-slate-500 dark:text-slate-400 outline-none [&>option]:bg-white dark:[&>option]:bg-cardDark"><option value="cash">Cash</option><option value="gopay">Gopay</option><option value="gopay_driver">Gopay Driver</option><option value="bca">BCA</option></select></div>
+<div class="flex items-baseline gap-1 shrink-0"><span class="text-xs font-bold text-slate-400">Rp</span>
+<input type="number" inputmode="numeric" id="out_sparepart" class="w-24 bg-transparent border-b border-slate-200 dark:border-white/10 focus:border-red-400 text-right p-0 pb-0.5 font-bold text-red-500 outline-none tabular-nums" placeholder="0"></div></div><input type="text" id="ket_out_sparepart" class="mt-2 ml-12 w-[calc(100%-3rem)] bg-slate-50 dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-lg px-3 py-2 text-xs text-slate-800 dark:text-white outline-none focus:border-brand" placeholder="Keterangan (opsional)"></div><div class="py-3" style="display:none"><div class="flex items-center gap-3">
 <span class="w-9 h-9 rounded-xl bg-red-500/10 text-red-500 flex items-center justify-center shrink-0"><i class="fa-solid fa-basket-shopping text-sm"></i></span>
 <div class="flex-1 min-w-0"><label for="out_talangan" class="block text-[13px] font-bold text-slate-800 dark:text-white">Talangan pesanan</label>
 <select id="dompet_out_talangan" class="mt-0.5 -ml-1 max-w-full text-[11px] font-semibold bg-transparent text-slate-500 dark:text-slate-400 outline-none [&>option]:bg-white dark:[&>option]:bg-cardDark"><option value="cash">Cash</option><option value="gopay">Gopay</option><option value="gopay_driver">Gopay Driver</option><option value="bca">BCA</option></select></div>
@@ -885,21 +888,6 @@
 
                         <!-- Sparepart Panel -->
                         <div class="bg-slate-100/50 dark:bg-white/5 p-4 rounded-2xl border border-slate-200 dark:border-white/10">
-                            <div class="flex items-center justify-between mb-3 border-b border-slate-200 dark:border-white/10 pb-3 gap-2">
-                                <div class="flex items-center gap-3">
-                                    <div class="w-10 h-10 rounded-xl bg-white dark:bg-cardDark flex items-center justify-center text-orange-500 shadow-sm shrink-0"><i class="fa-solid fa-gears"></i></div>
-                                    <div>
-                                        <span class="text-sm font-bold text-slate-800 dark:text-white block mb-1">Sparepart</span>
-                                        <select id="dompet_out_sparepart" class="text-[9px] font-bold bg-white dark:bg-cardDark text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-white/10 rounded-md px-1.5 py-0.5 outline-none">
-                                            <option value="cash">Cash</option>
-                                            <option value="bca">BCA</option>
-                                            <option value="gopay">Gopay</option>
-                                            <option value="gopay_driver">Gopay Driver</option>
-                                        </select>
-                                    </div>
-                                </div>
-                                <input type="number" id="out_sparepart" class="w-24 bg-slate-50 dark:bg-bgDark rounded-lg text-right border-none p-2 text-red-500 font-bold focus:ring-1 focus:ring-orange-400 outline-none" placeholder="Biaya (Rp)">
-                            </div>
                             <div class="flex items-center justify-between bg-white dark:bg-cardDark p-2.5 rounded-xl border border-slate-100 dark:border-white/5">
                                 <span class="text-[10px] font-bold text-slate-500 uppercase px-2">KM Saat Diganti</span>
                                 <input type="number" id="km_sparepart" class="w-24 bg-slate-50 dark:bg-bgDark rounded-lg text-center border-none p-1.5 text-sm font-bold text-slate-800 dark:text-white focus:ring-1 focus:ring-orange-400 outline-none" placeholder="15000">
@@ -1226,6 +1214,23 @@
             </div>
             <!-- /keuangan-saldo -->
             <!-- SUB-HALAMAN: GRAFIK BULANAN -->
+            <div id="keuangan-motor" style="display:none">
+                <button type="button" onclick="keuanganBuka('menu')" class="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-white dark:bg-cardDark rounded-xl px-4 py-2.5 mb-5 border border-slate-100 dark:border-white/5">
+                    <i class="fa-solid fa-arrow-left"></i> Kembali ke Keuangan
+                </button>
+                <h2 class="text-2xl font-bold text-slate-800 dark:text-white tracking-tight mb-4">Biaya Motor</h2>
+                <div class="flex items-center justify-between mb-3">
+                    <button type="button" onclick="geserBulanMotor(-1)" aria-label="Bulan sebelumnya" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-500"><i class="fa-solid fa-chevron-left"></i></button>
+                    <span id="motor-bulan" class="text-sm font-extrabold text-slate-800 dark:text-white"></span>
+                    <button type="button" id="motor-next" onclick="geserBulanMotor(1)" aria-label="Bulan berikutnya" class="w-10 h-10 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-500"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+                <div class="bg-white dark:bg-cardDark rounded-[2rem] shadow-glass border border-slate-100 dark:border-white/5 p-5">
+                    <p id="motor-total" class="text-3xl font-extrabold text-slate-800 dark:text-white tabular-nums">Rp 0</p>
+                    <p id="motor-banding" class="text-xs text-slate-500 mt-1"></p>
+                    <div id="motor-rincian" class="mt-4 divide-y divide-slate-100 dark:divide-white/5"></div>
+                </div>
+            </div>
+
             <div id="keuangan-grafik" style="display:none">
                 <button type="button" onclick="keuanganBuka('menu')" class="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 bg-white dark:bg-cardDark border border-slate-200 dark:border-white/10 px-4 py-2.5 rounded-xl mb-5 hover:border-brand/40 transition">
                     <i class="fa-solid fa-arrow-left"></i> Kembali ke Keuangan
@@ -2376,7 +2381,7 @@
         // Draf dihapus setelah Simpan berhasil / tombol Reset.
         const DRAFT_KEY = 'draf_form_input_v1';
         const DRAFT_MAX_UMUR_MS = 36 * 60 * 60 * 1000; // draf lebih tua dari 36 jam dibuang
-        const DRAFT_FIELD = ['in_bid', 'in_parkir', 'gq_tips', 'gq_parkir', 'in_bid_sisa', 'in_bid_order', 'ket_out_makan', 'ket_out_minum', 'ket_out_kuota', 'ket_out_rokok', 'ket_out_bensin', 'ket_out_ganti_oli_mesin', 'ket_out_oli_gardan', 'ket_out_servis_motor', 'in_bid_bersih', 'in_tips', 'in_trip',
+        const DRAFT_FIELD = ['in_bid', 'in_parkir', 'gq_tips', 'gq_parkir', 'in_bid_sisa', 'in_bid_order', 'ket_out_makan', 'ket_out_minum', 'ket_out_kuota', 'ket_out_rokok', 'ket_out_bensin', 'ket_out_ganti_oli_mesin', 'ket_out_oli_gardan', 'ket_out_servis_motor', 'ket_out_sparepart', 'in_bid_bersih', 'in_tips', 'in_trip',
             'out_makan', 'out_minum', 'out_kuota', 'out_rokok', 'out_bensin',
             'out_potongan_gojek', 'out_potongan_gojek_order', 'out_talangan', 'out_talangan_order',
             'out_ganti_oli_mesin', 'out_oli_gardan', 'out_servis_motor', 'out_servis', 'out_oli', 'out_sparepart',
@@ -2933,14 +2938,14 @@
         //   mode  = 'ganti' (part harus diganti) atau 'cek' (part dicek dulu, belum tentu diganti)
         // "Ganti Ban" & "Servis Rutin" sengaja tidak diberi ambang otomatis (kondisional).
         const BATAS_SERVIS_MONITOR = {
-            'Ganti Oli':                    { batas: 2000,  dini: 200,  mode: 'ganti' },
-            'Ganti Oli Gardan':             { batas: 8000,  dini: 500,  mode: 'ganti' },
-            'Ganti Busi':                   { batas: 8000,  dini: 500,  mode: 'ganti' },
-            'Ganti/Bersihkan Filter Udara': { batas: 16000, dini: 1000, mode: 'ganti' },
-            'Ganti Fan Belt/Vanbelt':       { batas: 20000, dini: 1000, mode: 'ganti' },
-            'Ganti Roller':                 { batas: 20000, dini: 1000, mode: 'ganti' },
-            'Kuras Minyak Rem':             { batas: 20000, dini: 1000, mode: 'ganti' },
-            'Ganti Kampas Rem':             { batas: 4000,  dini: 0,    mode: 'cek' }
+            'Ganti Oli':                    { batas: 2000, dini: 200, mode: 'ganti', bulan: 4 },
+            'Ganti Oli Gardan':             { batas: 8000, dini: 500, mode: 'ganti', bulan: 0 },
+            'Ganti Busi':                   { batas: 8000, dini: 500, mode: 'ganti', bulan: 0 },
+            'Ganti/Bersihkan Filter Udara': { batas: 8000, dini: 500, mode: 'ganti', bulan: 0 },
+            'Ganti Fan Belt/Vanbelt':       { batas: 15000, dini: 1000, mode: 'ganti', bulan: 0 },
+            'Ganti Roller':                 { batas: 20000, dini: 1000, mode: 'ganti', bulan: 0 },
+            'Kuras Minyak Rem':             { batas: 20000, dini: 1000, mode: 'ganti', bulan: 24 },
+            'Ganti Kampas Rem':             { batas: 10000, dini: 1000, mode: 'cek', bulan: 0 }
         };
 
         // cekOli() dipertahankan sebagai nama fungsi (dipanggil dari beberapa
@@ -2951,46 +2956,63 @@
             renderMaintenanceStatus();
         }
 
+        // Jadwal dari sheet JadwalSparepart menimpa angka bawaan di atas
+        function terapkanJadwal(daftar) {
+            (daftar || []).forEach(j => {
+                BATAS_SERVIS_MONITOR[j.jenis] = { batas: j.batas, dini: j.dini, mode: j.mode, bulan: j.bulan };
+            });
+        }
+        try { terapkanJadwal(JSON.parse(localStorage.getItem('jadwal_sparepart'))); } catch (e) {}
+
+        // Status tiap part: dihitung dari KM dan (kalau ada) umur dalam bulan, diambil yang paling mendesak
+        function hitungStatusServis() {
+            const fmt = n => Number(n).toLocaleString('id-ID');
+            const km = getVal('km_sekarang');
+            const terakhir = window.maintenanceTerakhir || {};
+            return JENIS_SERVIS_MONITOR.map(item => {
+                const data = terakhir[item.jenis];
+                const a = BATAS_SERVIS_MONITOR[item.jenis];
+                const r = { item, status: 'none', pct: 0, bar: false, text: 'Belum ada riwayat', sub: 'Catat servis pertama di menu Input' };
+                if (!data || !data.kmAkhir) return r;
+
+                const kmAkhir = Number(data.kmAkhir) || 0;
+                const d = data.tanggal ? new Date(data.tanggal) : null;
+                const adaTgl = d && !isNaN(d);
+                r.sub = 'Terakhir di ' + fmt(kmAkhir) + ' km' + (adaTgl ? ', ' + d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' }) : '');
+                r.status = 'info';
+                r.text = a ? 'Isi KM motor' : 'Cek sesuai kondisi';
+                if (!a) return r;
+
+                const aksi = a.mode === 'cek' ? 'Cek sekarang' : 'Ganti sekarang';
+                if (a.batas > 0 && km >= kmAkhir && km > 0) {
+                    const sisa = a.batas - (km - kmAkhir);
+                    r.bar = true;
+                    r.pct = Math.min(100, Math.round((km - kmAkhir) / a.batas * 100));
+                    r.status = sisa <= 0 ? 'danger' : (sisa <= a.dini ? 'warn' : 'ok');
+                    r.text = sisa < 0 ? 'Lewat ' + fmt(-sisa) + ' km' : (sisa === 0 ? aksi : fmt(sisa) + ' km lagi');
+                }
+                if (a.bulan > 0 && adaTgl && r.status !== 'danger') {
+                    const jatuh = new Date(d);
+                    jatuh.setMonth(jatuh.getMonth() + a.bulan);
+                    const hari = Math.ceil((jatuh - new Date()) / 86400000);
+                    if (hari <= 0) { r.status = 'danger'; r.text = 'Sudah ' + a.bulan + ' bulan'; }
+                    else if (hari <= 14 && r.status !== 'warn') { r.status = 'warn'; r.text = hari + ' hari lagi'; }
+                }
+                return r;
+            });
+        }
+
         function renderMaintenanceStatus() {
             if (typeof jadwalkanSnapshot === 'function') jadwalkanSnapshot();
+            renderPengingat();
+            renderBiayaMotor();
             const box = document.getElementById('maintenance-status-list');
             if (!box) return;
 
             const fmt = n => Number(n).toLocaleString('id-ID');
             const km = getVal('km_sekarang');
-            const terakhir = window.maintenanceTerakhir || {};
             const urutan = { danger: 0, warn: 1, ok: 2, info: 3, none: 4 };
-
-            const rows = JENIS_SERVIS_MONITOR.map(item => {
-                const data = terakhir[item.jenis];
-                const ambang = BATAS_SERVIS_MONITOR[item.jenis];
-                const r = { item, status: 'none', pct: 0, bar: false, text: 'Belum ada riwayat', sub: 'Catat servis pertama di menu Input' };
-                if (!data || !data.kmAkhir) return r;
-
-                const kmAkhir = Number(data.kmAkhir) || 0;
-                let tgl = '';
-                if (data.tanggal) {
-                    const d = new Date(data.tanggal);
-                    if (!isNaN(d)) tgl = d.toLocaleDateString('id-ID', { day: '2-digit', month: 'short', year: 'numeric' });
-                }
-                r.sub = 'Terakhir di ' + fmt(kmAkhir) + ' km' + (tgl ? ', ' + tgl : '');
-                r.status = 'info';
-                r.text = ambang ? 'Isi KM motor' : 'Cek sesuai kondisi';
-                if (!ambang || km <= 0 || km < kmAkhir) return r;
-
-                const selisih = km - kmAkhir;
-                const sisa = ambang.batas - selisih;
-                r.bar = true;
-                r.pct = Math.min(100, Math.round(selisih / ambang.batas * 100));
-                if (sisa <= 0) {
-                    r.status = 'danger';
-                    r.text = sisa < 0 ? 'Lewat ' + fmt(-sisa) + ' km' : (ambang.mode === 'cek' ? 'Cek sekarang' : 'Ganti sekarang');
-                } else {
-                    r.status = sisa <= ambang.dini ? 'warn' : 'ok';
-                    r.text = fmt(sisa) + ' km lagi';
-                }
-                return r;
-            });
+            const rows = hitungStatusServis();
 
             rows.sort((a, b) => (urutan[a.status] - urutan[b.status]) || (b.pct - a.pct));
 
@@ -4335,45 +4357,44 @@
             showToast(`Kategori "${item.nama}" dihapus.`);
         }
 
-        // --- Cek Masa Berlaku Pajak STNK / SIM ---
-        function cekPajakKendaran() {
-            let stnkVal = localStorage.getItem('set_stnk');
-            let simVal = localStorage.getItem('set_sim');
-            let alertBox = document.getElementById('alert-pajak');
-            let msgEl = document.getElementById('alert-pajak-msg');
-            
-            let warnings = [];
-            let today = new Date();
+        // --- Kartu Pengingat di Beranda: SIM, STNK, dan sparepart ---
+        function renderPengingat() {
+            const kartu = document.getElementById('kartu-pengingat');
+            if (!kartu) return;
+            const daftar = [];
+            const today = new Date();
             today.setHours(0,0,0,0);
 
-            if (stnkVal) {
-                let stnkDate = new Date(stnkVal);
-                stnkDate.setHours(0,0,0,0);
-                let diffTime = stnkDate - today;
-                let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                if (diffDays <= 30) {
-                    if (diffDays < 0) warnings.push(`⚠️ Masa berlaku STNK lewat ${Math.abs(diffDays)} hari!`);
-                    else warnings.push(`🚨 STNK jatuh tempo dalam ${diffDays} hari lagi!`);
-                }
-            }
+            [['SIM', 'set_sim'], ['Pajak STNK', 'set_stnk']].forEach(([nama, kunci]) => {
+                const v = localStorage.getItem(kunci);
+                if (!v) return;
+                const tgl = new Date(v);
+                tgl.setHours(0,0,0,0);
+                const hari = Math.ceil((tgl - today) / 86400000);
+                if (isNaN(hari) || hari > 31) return;
+                daftar.push({ nama, icon: 'fa-id-card', genting: hari <= 0, aksi: 'openModalSettings()',
+                    teks: hari < 0 ? 'Lewat ' + (-hari) + ' hari' : (hari === 0 ? 'Habis hari ini' : hari + ' hari lagi') });
+            });
 
-            if (simVal) {
-                let simDate = new Date(simVal);
-                simDate.setHours(0,0,0,0);
-                let diffTime = simDate - today;
-                let diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-                if (diffDays <= 30) {
-                    if (diffDays < 0) warnings.push(`⚠️ Masa berlaku SIM lewat ${Math.abs(diffDays)} hari!`);
-                    else warnings.push(`🚨 SIM jatuh tempo dalam ${diffDays} hari lagi!`);
-                }
-            }
+            hitungStatusServis().forEach(r => {
+                if (r.status !== 'danger' && r.status !== 'warn') return;
+                daftar.push({ nama: r.item.jenis, icon: r.item.icon, genting: r.status === 'danger', teks: r.text, aksi: "switchTab('monitor', 1)" });
+            });
 
-            if (warnings.length > 0) {
-                msgEl.innerHTML = warnings.join('<br>');
-                alertBox.classList.remove('hidden');
-            } else {
-                alertBox.classList.add('hidden');
-            }
+            daftar.sort((a, b) => Number(b.genting) - Number(a.genting));
+            kartu.classList.toggle('hidden', !daftar.length);
+            document.getElementById('judul-pengingat').textContent = 'Pengingat (' + daftar.length + ')';
+            document.getElementById('daftar-pengingat').innerHTML = daftar.map(d => `
+                <button type="button" onclick="${d.aksi}" class="w-full flex items-center gap-3 py-2.5 px-1 text-left">
+                    <span class="w-9 h-9 rounded-xl shrink-0 flex items-center justify-center ${d.genting ? 'bg-red-500/10 text-red-500' : 'bg-amber-500/10 text-amber-500'}"><i class="fa-solid ${d.icon} text-sm"></i></span>
+                    <span class="flex-1 min-w-0 truncate text-[13px] font-bold text-slate-800 dark:text-white">${d.nama}</span>
+                    <span class="shrink-0 text-xs font-extrabold ${d.genting ? 'text-red-500' : 'text-amber-500'}">${d.teks}</span>
+                </button>`).join('');
+        }
+
+        // Nama lama dipertahankan karena dipanggil dari tempat lain
+        function cekPajakKendaran() {
+            renderPengingat();
         }
 
         // --- Render Isi Tab Riwayat ---
@@ -5293,6 +5314,12 @@
                         window.maintenanceTerakhir = json.dataMaintenanceTerakhir;
                     }
                     } catch (eBag) { gagalBagian.push('maintenance terakhir'); console.error('Gagal memproses maintenance terakhir', eBag); }
+                    try {
+                    if (Array.isArray(json.jadwalSparepart)) {
+                        localStorage.setItem('jadwal_sparepart', JSON.stringify(json.jadwalSparepart));
+                        terapkanJadwal(json.jadwalSparepart);
+                    }
+                    } catch (eBag) { gagalBagian.push('jadwal sparepart'); console.error('Gagal memproses jadwal sparepart', eBag); }
                     renderMaintenanceStatus();
 
                     try {
@@ -5527,7 +5554,7 @@
             window.__tagOrder = '';
             if (!window.__sedangSimpanData) ioKosongkan();
             window.__semuaIsian = false;
-            const inputs = ['in_bid', 'in_parkir', 'in_bid_sisa', 'in_bid_order', 'ket_out_makan', 'ket_out_minum', 'ket_out_kuota', 'ket_out_rokok', 'ket_out_bensin', 'ket_out_ganti_oli_mesin', 'ket_out_oli_gardan', 'ket_out_servis_motor', 'in_bid_bersih', 'in_tips', 'in_trip', 'out_makan', 'out_minum', 'out_kuota', 'out_rokok', 'out_bensin', 'out_potongan_gojek', 'out_potongan_gojek_order', 'out_talangan', 'out_talangan_order', 'out_ganti_oli_mesin', 'out_oli_gardan', 'out_servis_motor', 'out_servis', 'out_oli', 'out_sparepart'];
+            const inputs = ['in_bid', 'in_parkir', 'in_bid_sisa', 'in_bid_order', 'ket_out_makan', 'ket_out_minum', 'ket_out_kuota', 'ket_out_rokok', 'ket_out_bensin', 'ket_out_ganti_oli_mesin', 'ket_out_oli_gardan', 'ket_out_servis_motor', 'ket_out_sparepart', 'in_bid_bersih', 'in_tips', 'in_trip', 'out_makan', 'out_minum', 'out_kuota', 'out_rokok', 'out_bensin', 'out_potongan_gojek', 'out_potongan_gojek_order', 'out_talangan', 'out_talangan_order', 'out_ganti_oli_mesin', 'out_oli_gardan', 'out_servis_motor', 'out_servis', 'out_oli', 'out_sparepart'];
             inputs.forEach(id => document.getElementById(id).value = '');
             ['gq_tagih', 'gq_talangan', 'gq_order', 'gq_tips', 'gq_parkir'].forEach(id => { const e = document.getElementById(id); if (e) e.value = ''; });
             const gqp = document.getElementById('gq_preview'); if (gqp) gqp.classList.add('hidden');
@@ -5666,7 +5693,7 @@
             tambahDetail('Keluar', 'Servis Motor', getStr('ket_out_servis_motor'), getVal('out_servis_motor'), getStr('dompet_out_servis_motor'));
             tambahDetail('Keluar', 'Servis', '', getVal('out_servis'), getStr('dompet_out_servis'));
             tambahDetail('Keluar', 'Oli', '', getVal('out_oli'), getStr('dompet_out_oli'));
-            tambahDetail('Keluar', 'Sparepart', '', getVal('out_sparepart'), getStr('dompet_out_sparepart'));
+            tambahDetail('Keluar', 'Sparepart', getStr('ket_out_sparepart'), getVal('out_sparepart'), getStr('dompet_out_sparepart'));
             document.querySelectorAll('#manual-expense-list > div').forEach(row => {
                 let desc = row.querySelector('.manual-out-desc').value.trim();
                 let val = parseFloat(row.querySelector('.manual-out-val').value) || 0;
@@ -5922,6 +5949,10 @@
                 }
             },
             {
+                key: 'motor', icon: 'fa-motorcycle', warna: 'brand', judul: 'Biaya Motor',
+                info: () => formatRp(hitungBiayaMotor(0).total) + ' bulan ini: bensin, sparepart, servis'
+            },
+            {
                 key: 'grafik', icon: 'fa-chart-column', warna: 'brand', judul: 'Grafik Bulanan',
                 info: () => 'Pantau naik turun pendapatan, pengeluaran, dan bersih tiap bulan'
             },
@@ -5940,6 +5971,72 @@
                 }
             }
         ];
+
+        // --- Biaya Motor per bulan ---
+        let bulanMotor = 0; // 0 = bulan ini, -1 = bulan lalu
+
+        function hitungBiayaMotor(offset) {
+            const now = new Date();
+            const awal = new Date(now.getFullYear(), now.getMonth() + offset, 1);
+            const akhir = new Date(now.getFullYear(), now.getMonth() + offset + 1, 1);
+            const dalam = t => { const d = new Date(t); return d >= awal && d < akhir; };
+            const r = { awal, bensin: 0, oli: 0, part: 0, servis: 0, catatan: 0 };
+            const perHari = {};
+            const hari = t => perHari[kunciHari(t)] || (perHari[kunciHari(t)] = { input: 0, catat: 0 });
+
+            allSheetRows.forEach(row => {
+                if (!dalam(row['Timestamp'])) return;
+                const n = k => Number(row[k]) || 0;
+                const oli = n('Keluar Ganti Oli Mesin') + n('Keluar Ganti Oli Gardan') + n('Keluar Oli');
+                const servis = n('Keluar Servis Motor') + n('Keluar Servis');
+                const part = n('Keluar Sparepart');
+                r.bensin += n('Keluar Bensin');
+                r.oli += oli; r.servis += servis; r.part += part;
+                hari(row['Timestamp']).input += oli + servis + part;
+            });
+            allMaintenanceData.forEach(m => {
+                if (dalam(m['Tanggal'])) hari(m['Tanggal']).catat += Number(m['Biaya']) || 0;
+            });
+            // Supaya tidak dobel: per hari, biaya di Catat servis hanya menambah selisih di atas input pengeluaran
+            Object.values(perHari).forEach(h => r.catatan += Math.max(0, h.catat - h.input));
+            r.total = r.bensin + r.oli + r.part + r.servis + r.catatan;
+            return r;
+        }
+
+        function renderBiayaMotor() {
+            const box = document.getElementById('motor-rincian');
+            if (!box) return;
+            const r = hitungBiayaMotor(bulanMotor);
+            const lalu = hitungBiayaMotor(bulanMotor - 1).total;
+            document.getElementById('motor-bulan').textContent = r.awal.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+            document.getElementById('motor-total').textContent = formatRp(r.total);
+            const beda = r.total - lalu;
+            document.getElementById('motor-banding').textContent = !lalu ? '' :
+                (beda === 0 ? 'Sama dengan bulan sebelumnya' : formatRp(Math.abs(beda)) + (beda > 0 ? ' lebih boros' : ' lebih hemat') + ' dari bulan sebelumnya');
+            const next = document.getElementById('motor-next');
+            next.disabled = bulanMotor >= 0;
+            next.classList.toggle('opacity-30', next.disabled);
+
+            const baris = [['Bensin', 'fa-gas-pump', r.bensin], ['Oli mesin & gardan', 'fa-oil-can', r.oli],
+                ['Beli sparepart', 'fa-gears', r.part], ['Servis', 'fa-screwdriver-wrench', r.servis]];
+            if (r.catatan) baris.push(['Dari Catat servis', 'fa-clipboard-list', r.catatan]);
+            box.innerHTML = baris.map(([nama, icon, nilai]) => {
+                const p = r.total ? Math.round(nilai / r.total * 100) : 0;
+                return `<div class="py-3">
+                    <div class="flex items-center gap-3 text-[13px] font-bold text-slate-800 dark:text-white">
+                        <i class="fa-solid ${icon} w-5 text-center text-slate-400"></i><span class="flex-1">${nama}</span><span class="tabular-nums">${formatRp(nilai)}</span>
+                    </div>
+                    <div class="mt-2 ml-8 h-1.5 rounded-full bg-slate-100 dark:bg-white/10 overflow-hidden"><div class="h-full rounded-full bg-brand" style="width:${p}%"></div></div>
+                </div>`;
+            }).join('');
+        }
+
+        async function geserBulanMotor(delta) {
+            bulanMotor = Math.min(0, bulanMotor + delta);
+            renderBiayaMotor();
+            // Data awal hanya 90 hari; ambil semua kalau melihat bulan lama
+            if (bulanMotor <= -2 && window.__adaDataLebihLama) { await muatSemuaRiwayat(); renderBiayaMotor(); }
+        }
 
         function keuanganRenderMenu() {
             const tot = document.getElementById('dash-saldo-total');
@@ -6181,6 +6278,7 @@
             if (key === 'menu') keuanganRenderMenu();
             if (key === 'cicilan') renderHutangList();
             if (key === 'aset') renderAsetList();
+            if (key === 'motor') { bulanMotor = 0; renderBiayaMotor(); }
             if (key === 'grafik') bukaGrafikBulanan();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
