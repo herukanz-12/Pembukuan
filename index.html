@@ -670,8 +670,10 @@
 <input type="number" inputmode="numeric" id="io_gopay" oninput="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
 <div id="io_box_talangan"><label for="io_talangan" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Bayar ke resto/toko</label>
 <input type="number" inputmode="numeric" id="io_talangan" oninput="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
+<div id="io_box_potongan"><label for="io_potongan" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Potongan Gojek Driver</label>
+<input type="number" inputmode="numeric" id="io_potongan" oninput="ioPotonganDiketik()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
 <div id="io_box_bersih"><label for="io_bersih" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Pendapatan bersih</label>
-<input type="number" inputmode="numeric" id="io_bersih" oninput="this.dataset.manual = this.value ? '1' : ''; ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
+<input type="number" inputmode="numeric" id="io_bersih" oninput="this.dataset.manual = this.value ? '1' : ''; ioTampil()" onblur="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
 </div>
 <div id="io_step_lain" class="hidden space-y-3">
 <div><label for="io_tips" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Tips (opsional)</label>
@@ -2150,25 +2152,39 @@
             const ride = layanan === 'GoRide' || layanan === 'GoSend';
             const h = { layanan, bayar, ride, cash: 0, gopay: 0, potongan: 0, talangan: 0, lengkap: false };
             if (bayar !== 'gopay') h.cash = getVal('io_cash');
-            if (bayar === 'campur') h.gopay = getVal('io_gopay');
-            if (bayar === 'gopay') h.gopay = getVal('io_bersih') + (ride ? 0 : getVal('io_talangan'));
+            if (bayar === 'campur' || (ride && bayar === 'gopay')) h.gopay = getVal('io_gopay');
+            if (bayar === 'gopay' && !ride) h.gopay = getVal('io_bersih') + getVal('io_talangan');
             if (!ride) h.talangan = getVal('io_talangan');
             // Potongan otomatis hanya untuk GoRide/GoSend: uang dari pelanggan dikurangi pendapatan bersih.
-            if (ride && bayar !== 'gopay' && getVal('io_bersih') > 0) h.potongan = Math.max(0, h.cash + h.gopay - getVal('io_bersih'));
-            h.lengkap = bayar === 'gopay' ? getVal('io_bersih') > 0
-                : h.cash > 0 && (bayar !== 'campur' || h.gopay > 0) && (ride ? getVal('io_bersih') > 0 : h.talangan > 0);
+            if (ride && getVal('io_bersih') > 0) h.potongan = Math.max(0, h.cash + h.gopay - getVal('io_bersih'));
+            const adaUang = bayar === 'cash' ? h.cash > 0 : bayar === 'gopay' ? h.gopay > 0 : h.cash > 0 && h.gopay > 0;
+            h.lengkap = ride ? adaUang && getStr('io_potongan') !== '' && getVal('io_bersih') > 0
+                : bayar === 'gopay' ? getVal('io_bersih') > 0 : adaUang && h.talangan > 0;
             return h;
         }
         function ioIsiOtomatis() {
-            // GoRide/GoSend Cash + GoPay: pendapatan bersih = cash + GoPay, kecuali sudah diketik sendiri.
-            const el = document.getElementById('io_bersih');
-            if (el.dataset.manual) return;
-            const lay = getStr('io_layanan');
-            if (getStr('io_bayar') === 'campur' && (lay === 'GoRide' || lay === 'GoSend')) {
-                const cash = getVal('io_cash'), gopay = getVal('io_gopay');
-                el.value = cash > 0 && gopay > 0 ? cash + gopay : '';
-                el.dataset.auto = '1';
+            // GoRide/GoSend Cash atau Cash + GoPay: pendapatan bersih = uang pelanggan - potongan.
+            // Kalau pendapatan bersih diketik sendiri, potongan yang dihitung dari selisihnya.
+            const el = document.getElementById('io_bersih'), pot = document.getElementById('io_potongan');
+            const lay = getStr('io_layanan'), bayar = getStr('io_bayar');
+            if ((lay === 'GoRide' || lay === 'GoSend') && bayar) {
+                const cash = bayar === 'gopay' ? 0 : getVal('io_cash'), gopay = bayar === 'cash' ? 0 : getVal('io_gopay');
+                const siap = bayar === 'cash' ? cash > 0 : bayar === 'gopay' ? gopay > 0 : cash > 0 && gopay > 0;
+                if (el.dataset.manual) {
+                    const bersih = getVal('io_bersih');
+                    pot.value = siap && bersih > 0 ? Math.max(0, cash + gopay - bersih) : '';
+                    pot.dataset.auto = '1';
+                } else {
+                    if (pot.dataset.auto && document.activeElement !== el) { pot.value = ''; pot.dataset.auto = ''; }
+                    // Jangan menimpa kolom yang sedang diketik/dihapus.
+                    if (document.activeElement !== el) { el.value = siap ? cash + gopay - getVal('io_potongan') : ''; el.dataset.auto = '1'; }
+                }
             } else if (el.dataset.auto) { el.value = ''; el.dataset.auto = ''; }
+        }
+        function ioPotonganDiketik() {
+            document.getElementById('io_potongan').dataset.auto = '';
+            document.getElementById('io_bersih').dataset.manual = '';
+            ioTampil();
         }
         function ioTampil() {
             ioIsiOtomatis();
@@ -2182,10 +2198,14 @@
             tampil('io_box_tips_via', getVal('io_tips') > 0);
             tampil('io_box_parkir_via', getVal('io_parkir') > 0);
             tampil('io_box_cash', h.bayar !== 'gopay');
-            tampil('io_box_gopay', h.bayar === 'campur');
+            tampil('io_box_gopay', h.bayar === 'campur' || (h.ride && h.bayar === 'gopay'));
+            // Bertahap: uang pelanggan -> potongan -> pendapatan bersih, tips, parkir.
+            const adaUang = h.bayar === 'cash' ? h.cash > 0 : h.bayar === 'gopay' ? h.gopay > 0 : h.cash > 0 && h.gopay > 0;
+            const adaPotongan = getStr('io_potongan') !== '';
+            tampil('io_box_potongan', h.ride && (adaUang || adaPotongan));
             // GoFood/Mart/Shop bayar GoPay: cukup pendapatan bersih.
             tampil('io_box_talangan', !h.ride && h.bayar !== 'gopay');
-            tampil('io_box_bersih', h.ride || h.bayar === 'gopay');
+            tampil('io_box_bersih', h.ride ? adaUang && adaPotongan : h.bayar === 'gopay');
             if (h.bayar === 'gopay' && !h.ride) { h.talangan = 0; h.gopay = getVal('io_bersih'); }
             const driver = h.gopay - h.potongan - h.talangan;
             const tips = getVal('io_tips'), parkir = getVal('io_parkir');
@@ -2197,8 +2217,9 @@
                 : '';
         }
         function ioKosongkan() {
-            ['io_cash', 'io_gopay', 'io_talangan', 'io_bersih', 'io_order', 'io_tips', 'io_parkir'].forEach(id => document.getElementById(id).value = '');
+            ['io_cash', 'io_gopay', 'io_talangan', 'io_potongan', 'io_bersih', 'io_order', 'io_tips', 'io_parkir'].forEach(id => document.getElementById(id).value = '');
             document.getElementById('io_bersih').dataset.manual = '';
+            document.getElementById('io_potongan').dataset.auto = '';
             ['io_layanan', 'io_bayar'].forEach(id => document.getElementById(id).value = '');
             ['io_tips_via', 'io_parkir_via'].forEach(id => document.getElementById(id).value = 'cash');
             ioTampil();
@@ -2802,7 +2823,7 @@
             } catch (e) { console.error('terapkanSaldoDariRespons gagal', e); }
         }
 
-        const VERSI_APP = 'v3.19.3';
+        const VERSI_APP = 'v3.19.6';
         document.addEventListener('DOMContentLoaded', () => {
             const el = document.getElementById('versi-app-label');
             if (el) el.textContent = VERSI_APP;
