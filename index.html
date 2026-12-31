@@ -657,10 +657,13 @@
 
                 <div id="input-order" class="bg-white dark:bg-cardDark rounded-[2rem] border border-slate-100 dark:border-white/5 shadow-glass p-5 mb-3 space-y-3">
 <h3 class="text-base font-bold text-slate-800 dark:text-white">Input Order</h3>
-<div class="grid grid-cols-1 gap-3">
-<select id="io_layanan" onchange="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"><option>GoRide</option><option>GoFood</option><option>GoMart</option><option>GoShop</option><option>GoSend</option></select>
-<select id="io_bayar" onchange="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"><option value="cash">Cash</option><option value="gopay">GoPay</option><option value="campur">Cash + GoPay</option></select>
-</div>
+<div><label for="io_order" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Nomor order</label>
+<input type="text" autocomplete="off" id="io_order" oninput="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
+<div id="io_step_layanan" class="hidden"><label for="io_layanan" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Order apa</label>
+<select id="io_layanan" onchange="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"><option value="">Pilih layanan</option><option>GoRide</option><option>GoFood</option><option>GoMart</option><option>GoShop</option><option>GoSend</option></select></div>
+<div id="io_step_bayar" class="hidden"><label for="io_bayar" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Pembayaran</label>
+<select id="io_bayar" onchange="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"><option value="">Pilih pembayaran</option><option value="cash">Cash</option><option value="gopay">GoPay</option><option value="campur">Cash + GoPay</option></select></div>
+<div id="io_step_angka" class="hidden space-y-3">
 <div id="io_box_cash"><label for="io_cash" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Pelanggan bayar cash</label>
 <input type="number" inputmode="numeric" id="io_cash" oninput="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
 <div id="io_box_gopay"><label for="io_gopay" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Dibayar GoPay</label>
@@ -669,16 +672,19 @@
 <input type="number" inputmode="numeric" id="io_talangan" oninput="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
 <div id="io_box_bersih"><label for="io_bersih" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Pendapatan bersih</label>
 <input type="number" inputmode="numeric" id="io_bersih" oninput="this.dataset.manual = this.value ? '1' : ''; ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
-<div><label for="io_order" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Nomor order (opsional)</label>
-<input type="text" id="io_order" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
+</div>
+<div id="io_step_lain" class="hidden space-y-3">
 <div><label for="io_tips" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Tips (opsional)</label>
 <input type="number" inputmode="numeric" id="io_tips" oninput="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
-<div><label for="io_tips_via" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Tips diterima lewat</label>
+<div id="io_box_tips_via"><label for="io_tips_via" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Tips masuk ke</label>
 <select id="io_tips_via" onchange="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"><option value="cash">Cash</option><option value="gopay_driver">GoPay Driver</option></select></div>
-<div><label for="io_parkir" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Parkir diganti pelanggan, tunai (opsional)</label>
+<div><label for="io_parkir" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Parkir diganti pelanggan (opsional)</label>
 <input type="number" inputmode="numeric" id="io_parkir" oninput="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
+<div id="io_box_parkir_via"><label for="io_parkir_via" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Parkir masuk ke</label>
+<select id="io_parkir_via" onchange="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"><option value="cash">Cash</option><option value="gopay_driver">GoPay Driver</option></select></div>
 <p id="io_ringkas" class="text-[13px] font-bold text-slate-600 dark:text-slate-300"></p>
 <button type="button" onclick="ioSimpan()" class="w-full py-4 rounded-2xl bg-brand text-white font-bold text-base active:scale-[0.98] transition">Simpan Order</button>
+</div>
 </div>
 
                 <details class="hidden">
@@ -2168,6 +2174,13 @@
             ioIsiOtomatis();
             const h = ioHitung();
             const tampil = (id, ya) => document.getElementById(id).classList.toggle('hidden', !ya);
+            const adaOrder = getStr('io_order').trim() !== '';
+            tampil('io_step_layanan', adaOrder);
+            tampil('io_step_bayar', adaOrder && !!h.layanan);
+            tampil('io_step_angka', adaOrder && !!h.layanan && !!h.bayar);
+            tampil('io_step_lain', adaOrder && !!h.layanan && !!h.bayar && h.lengkap);
+            tampil('io_box_tips_via', getVal('io_tips') > 0);
+            tampil('io_box_parkir_via', getVal('io_parkir') > 0);
             tampil('io_box_cash', h.bayar !== 'gopay');
             tampil('io_box_gopay', h.bayar === 'campur');
             // GoFood/Mart/Shop bayar GoPay: cukup pendapatan bersih.
@@ -2177,13 +2190,17 @@
             const driver = h.gopay - h.potongan - h.talangan;
             const tips = getVal('io_tips'), parkir = getVal('io_parkir');
             const tipsCash = getStr('io_tips_via') === 'cash';
+            const parkirCash = getStr('io_parkir_via') === 'cash';
+            const keDriver = driver + (tipsCash ? 0 : tips) + (parkirCash ? 0 : parkir);
             document.getElementById('io_ringkas').textContent = h.lengkap
-                ? 'Cash +' + formatRp(h.cash + (tipsCash ? tips : 0) + parkir) + ' · GoPay Driver ' + (driver + (tipsCash ? 0 : tips) < 0 ? '−' : '+') + formatRp(Math.abs(driver + (tipsCash ? 0 : tips))) + ' · Pemasukan ' + formatRp(h.cash + h.gopay - h.potongan - h.talangan + tips)
+                ? 'Cash +' + formatRp(h.cash + (tipsCash ? tips : 0) + (parkirCash ? parkir : 0)) + ' · GoPay Driver ' + (keDriver < 0 ? '−' : '+') + formatRp(Math.abs(keDriver)) + ' · Pemasukan ' + formatRp(h.cash + h.gopay - h.potongan - h.talangan + tips)
                 : '';
         }
         function ioKosongkan() {
             ['io_cash', 'io_gopay', 'io_talangan', 'io_bersih', 'io_order', 'io_tips', 'io_parkir'].forEach(id => document.getElementById(id).value = '');
             document.getElementById('io_bersih').dataset.manual = '';
+            ['io_layanan', 'io_bayar'].forEach(id => document.getElementById(id).value = '');
+            ['io_tips_via', 'io_parkir_via'].forEach(id => document.getElementById(id).value = 'cash');
             ioTampil();
         }
         async function ioSimpan() {
@@ -2193,6 +2210,7 @@
             const lay = getStr('io_layanan');
             if (getStr('io_bayar') === 'gopay') document.getElementById('io_talangan').value = '';
             const h = ioHitung();
+            if (!getStr('io_order').trim() || !lay || !h.bayar) { showToast('Isi nomor order, layanan, dan pembayaran dulu'); return; }
             if (!h.lengkap) { showToast('Lengkapi angka order dulu'); return; }
             const set = (id, v) => { document.getElementById(id).value = v; };
             const dompetAsal = {};
@@ -2207,7 +2225,7 @@
             if (h.potongan > 0) { set('out_potongan_gojek', h.potongan); setDompet('dompet_out_potongan_gojek', 'gopay_driver'); }
             if (h.talangan > 0) { set('out_talangan', h.talangan); setDompet('dompet_out_talangan', 'gopay_driver'); }
             if (getVal('io_tips') > 0) { set('in_tips', getVal('io_tips')); setDompet('dompet_in_tips', getStr('io_tips_via')); }
-            if (getVal('io_parkir') > 0) { set('in_parkir', getVal('io_parkir')); setDompet('dompet_in_parkir', 'cash'); }
+            if (getVal('io_parkir') > 0) { set('in_parkir', getVal('io_parkir')); setDompet('dompet_in_parkir', getStr('io_parkir_via')); }
             window.__tagOrder = lay + ' · ' + ({ cash: 'Cash', gopay: 'GoPay', campur: 'Cash + GoPay' })[h.bayar];
             calculateRealtime();
             await simpanData();
@@ -2784,7 +2802,7 @@
             } catch (e) { console.error('terapkanSaldoDariRespons gagal', e); }
         }
 
-        const VERSI_APP = 'v3.19.2';
+        const VERSI_APP = 'v3.19.3';
         document.addEventListener('DOMContentLoaded', () => {
             const el = document.getElementById('versi-app-label');
             if (el) el.textContent = VERSI_APP;
@@ -5467,6 +5485,7 @@
 
         function resetForm() {
             window.__tagOrder = '';
+            if (!window.__sedangSimpanData) ioKosongkan();
             window.__semuaIsian = false;
             const inputs = ['in_bid', 'in_parkir', 'in_bid_sisa', 'in_bid_order', 'ket_out_makan', 'ket_out_minum', 'ket_out_kuota', 'ket_out_rokok', 'ket_out_bensin', 'ket_out_ganti_oli_mesin', 'ket_out_oli_gardan', 'ket_out_servis_motor', 'in_bid_bersih', 'in_tips', 'in_trip', 'out_makan', 'out_minum', 'out_kuota', 'out_rokok', 'out_bensin', 'out_potongan_gojek', 'out_potongan_gojek_order', 'out_talangan', 'out_talangan_order', 'out_ganti_oli_mesin', 'out_oli_gardan', 'out_servis_motor', 'out_servis', 'out_oli', 'out_sparepart'];
             inputs.forEach(id => document.getElementById(id).value = '');
