@@ -127,20 +127,20 @@
     <!-- ===== TEMA CLAYMORPHISM (hapus blok ini untuk kembali ke tampilan lama) ===== -->
     <style id="tema-clay">
         :root {
-            --clay-bg: #e6ecf7; --clay-card: #f7f9ff; --clay-well: #e9eefa;
-            --clay: 10px 12px 24px rgba(112,128,170,.30), inset -5px -6px 12px rgba(128,145,190,.20), inset 5px 6px 12px rgba(255,255,255,.95);
-            --clay-sm: 4px 6px 12px rgba(112,128,170,.28), inset -3px -3px 6px rgba(128,145,190,.20), inset 3px 3px 6px rgba(255,255,255,.95);
-            --clay-in: inset 4px 4px 9px rgba(112,128,170,.28), inset -4px -4px 9px rgba(255,255,255,.95);
-            --clay-warna: 8px 12px 22px rgba(60,75,120,.30), inset -6px -7px 14px rgba(0,0,0,.18), inset 6px 7px 14px rgba(255,255,255,.34);
-            --clay-warna-sm: 3px 5px 10px rgba(60,75,120,.30), inset -3px -3px 7px rgba(0,0,0,.18), inset 3px 3px 7px rgba(255,255,255,.38);
+            --clay-bg: #d9e2f3; --clay-card: #f6f8ff; --clay-well: #e3e9f8;
+            --clay: 0 18px 28px -6px rgba(76,94,145,.48), 0 6px 10px -2px rgba(76,94,145,.28), inset 0 -10px 14px rgba(108,126,180,.34), inset 0 8px 10px #fff;
+            --clay-sm: 0 9px 14px -3px rgba(76,94,145,.48), 0 3px 5px rgba(76,94,145,.22), inset 0 -6px 8px rgba(108,126,180,.34), inset 0 4px 6px #fff;
+            --clay-in: inset 5px 6px 10px rgba(92,108,158,.38), inset -4px -4px 8px #fff;
+            --clay-warna: 0 20px 30px -6px rgba(45,62,110,.55), 0 6px 10px -2px rgba(45,62,110,.30), inset 0 -12px 18px rgba(0,0,0,.28), inset 0 10px 14px rgba(255,255,255,.42);
+            --clay-warna-sm: 0 10px 15px -3px rgba(45,62,110,.55), inset 0 -7px 9px rgba(0,0,0,.26), inset 0 5px 7px rgba(255,255,255,.48);
         }
         html.dark {
-            --clay-bg: #1a2033; --clay-card: #252d46; --clay-well: #1e253a;
-            --clay: 10px 12px 24px rgba(0,0,0,.45), inset -5px -6px 12px rgba(0,0,0,.32), inset 4px 5px 10px rgba(255,255,255,.08);
-            --clay-sm: 4px 6px 12px rgba(0,0,0,.40), inset -3px -3px 6px rgba(0,0,0,.32), inset 3px 3px 6px rgba(255,255,255,.09);
-            --clay-in: inset 4px 4px 9px rgba(0,0,0,.45), inset -3px -3px 8px rgba(255,255,255,.06);
-            --clay-warna: 8px 12px 22px rgba(0,0,0,.45), inset -6px -7px 14px rgba(0,0,0,.25), inset 5px 6px 12px rgba(255,255,255,.22);
-            --clay-warna-sm: 3px 5px 10px rgba(0,0,0,.40), inset -3px -3px 7px rgba(0,0,0,.22), inset 3px 3px 7px rgba(255,255,255,.28);
+            --clay-bg: #171c2d; --clay-card: #2b3452; --clay-well: #1c2236;
+            --clay: 0 18px 28px -6px rgba(0,0,0,.70), 0 6px 10px -2px rgba(0,0,0,.45), inset 0 -10px 14px rgba(0,0,0,.40), inset 0 6px 8px rgba(255,255,255,.14);
+            --clay-sm: 0 9px 14px -3px rgba(0,0,0,.65), inset 0 -6px 8px rgba(0,0,0,.38), inset 0 4px 5px rgba(255,255,255,.16);
+            --clay-in: inset 5px 6px 10px rgba(0,0,0,.55), inset -3px -3px 7px rgba(255,255,255,.08);
+            --clay-warna: 0 20px 30px -6px rgba(0,0,0,.70), inset 0 -12px 18px rgba(0,0,0,.34), inset 0 8px 12px rgba(255,255,255,.28);
+            --clay-warna-sm: 0 10px 15px -3px rgba(0,0,0,.65), inset 0 -7px 9px rgba(0,0,0,.30), inset 0 5px 7px rgba(255,255,255,.34);
         }
 
         /* Latar */
@@ -217,7 +217,15 @@
         html body #nav-indicator { background-color: var(--clay-well) !important; box-shadow: var(--clay-in); }
         html body nav .w-14.h-14 { border-color: var(--clay-card) !important; box-shadow: var(--clay-warna-sm) !important; border-radius: 9999px; }
         html body #toast { border-radius: 1.75rem; box-shadow: var(--clay-warna) !important; }
-    </style>
+    
+        /* Ikon di dalam kartu: gumpalan timbul */
+        html body [class*="/10"].w-9, html body [class*="/10"].w-10, html body [class*="/10"].w-11 {
+            box-shadow: var(--clay-sm) !important; background-image: linear-gradient(var(--clay-card), var(--clay-card));
+            background-blend-mode: soft-light;
+        }
+        /* Cincin progres trip */
+        html body #dash-trip-ring-wrap { border-radius: 9999px; box-shadow: var(--clay-sm); }
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-bgDark text-slate-800 dark:text-slate-200 font-sans transition-colors duration-500 pb-28 min-h-screen relative bg-grid">
 
@@ -2592,7 +2600,7 @@
             } catch (e) { console.error('terapkanSaldoDariRespons gagal', e); }
         }
 
-        const VERSI_APP = 'v3.17.0';
+        const VERSI_APP = 'v3.17.1';
         document.addEventListener('DOMContentLoaded', () => {
             const el = document.getElementById('versi-app-label');
             if (el) el.textContent = VERSI_APP;
