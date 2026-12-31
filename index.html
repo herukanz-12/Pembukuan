@@ -264,6 +264,45 @@
             border-radius: 1.75rem; padding: 14px 16px !important; margin: 0 !important;
         }
         html body #view-monitor label[for="km_sekarang"] { box-shadow: var(--clay-warna); border-color: transparent; border-radius: 1.75rem; }
+
+        /* ===== Keterbacaan di luar ruangan: huruf tebal & kontras tinggi ===== */
+        html body { font-weight: 600; }
+        html body .font-medium { font-weight: 700; }
+        html body .font-semibold { font-weight: 700; }
+        html body .font-bold { font-weight: 800; }
+        html body .text-\[9px\] { font-size: 10.5px; }
+        html body .text-\[10px\] { font-size: 11.5px; }
+        html body .text-\[11px\] { font-size: 12px; }
+
+        html:not(.dark) body .text-slate-300 { color: #64748b; }
+        html:not(.dark) body .text-slate-400, html:not(.dark) body .text-slate-500 { color: #27344a; }
+        html:not(.dark) body .text-slate-600, html:not(.dark) body .text-slate-700 { color: #141d2f; }
+        html:not(.dark) body .text-brand, html:not(.dark) body .text-emerald-500, html:not(.dark) body .text-green-500 { color: #036c4e; }
+        html:not(.dark) body .text-red-500 { color: #c01818; }
+        html:not(.dark) body .text-blue-500, html:not(.dark) body .text-sky-500 { color: #1550c8; }
+        html:not(.dark) body .text-orange-500, html:not(.dark) body .text-amber-500 { color: #a84a00; }
+        html:not(.dark) body .text-pink-500 { color: #be155f; }
+        html:not(.dark) body .fill-slate-400 { fill: #27344a; }
+        html.dark body .text-slate-400, html.dark body .text-slate-500, html.dark body [class*="dark:text-slate-400"] { color: #c3cee0; }
+
+        /* Navigasi: tombol tidak aktif lebih jelas, yang aktif tetap hijau */
+        html:not(.dark) body nav .nav-btn:not(.active) > i, html:not(.dark) body nav .nav-btn:not(.active) > span { color: #27344a; }
+        html:not(.dark) body nav .nav-btn.active > i, html:not(.dark) body nav .nav-btn.active > span { color: #036c4e; }
+
+        /* Teks di atas latar gelap/hijau tetap terang */
+        html body [class*="text-white/"] { color: rgba(255,255,255,.95); }
+        html body #view-monitor label[for="km_sekarang"] .text-slate-400 { color: #cbd5e1; }
+        html body #view-monitor label[for="km_sekarang"] .text-brand { color: #34d399; }
+
+        /* Isian & petunjuk di dalam kotak */
+        html body input, html body select, html body textarea { font-weight: 800; }
+        html:not(.dark) body input::placeholder, html:not(.dark) body textarea::placeholder { color: #55637d; opacity: 1; }
+        html.dark body input::placeholder, html.dark body textarea::placeholder { color: #9fabc2; opacity: 1; }
+        html body #view-monitor label[for="km_sekarang"] input::placeholder { color: #64748b; }
+
+        /* Kartu hijau digelapkan supaya angka terbaca di bawah matahari */
+        html body .bg-digital-card { background-image: linear-gradient(135deg, #047857 0%, #065f46 100%) !important; }
+        html body .bg-digital-card .text-brand-neon { color: #fff; }
 </style>
 </head>
 <body class="bg-slate-50 dark:bg-bgDark text-slate-800 dark:text-slate-200 font-sans transition-colors duration-500 pb-28 min-h-screen relative bg-grid">
@@ -2639,7 +2678,7 @@
             } catch (e) { console.error('terapkanSaldoDariRespons gagal', e); }
         }
 
-        const VERSI_APP = 'v3.17.2';
+        const VERSI_APP = 'v3.17.3';
         document.addEventListener('DOMContentLoaded', () => {
             const el = document.getElementById('versi-app-label');
             if (el) el.textContent = VERSI_APP;
