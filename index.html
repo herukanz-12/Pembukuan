@@ -2847,7 +2847,7 @@
             } catch (e) { console.error('terapkanSaldoDariRespons gagal', e); }
         }
 
-        const VERSI_APP = 'v3.22.0';
+        const VERSI_APP = 'v3.22.1';
         document.addEventListener('DOMContentLoaded', () => {
             const el = document.getElementById('versi-app-label');
             if (el) el.textContent = VERSI_APP;
@@ -5245,8 +5245,8 @@
                         if (s.target !== undefined) localStorage.setItem('set_target', s.target);
                         if (s.sedekah !== undefined) localStorage.setItem('set_sedekah', s.sedekah);
                         if (s.tabungan !== undefined) localStorage.setItem('set_tabungan', s.tabungan);
-                        if (s.stnk !== undefined) localStorage.setItem('set_stnk', s.stnk);
-                        if (s.sim !== undefined) localStorage.setItem('set_sim', s.sim);
+                        if (s.stnk !== undefined) localStorage.setItem('set_stnk', s.stnk ? new Date(s.stnk).toLocaleDateString('en-CA') : '');
+                        if (s.sim !== undefined) localStorage.setItem('set_sim', s.sim ? new Date(s.sim).toLocaleDateString('en-CA') : '');
                         if (s.targetTrip !== undefined) localStorage.setItem('set_target_trip', s.targetTrip);
                         if (s.koreksiTrip !== undefined) localStorage.setItem('set_trip_koreksi', s.koreksiTrip);
                         if (s.bulanKoreksi !== undefined && s.bulanKoreksi !== '') localStorage.setItem('set_trip_koreksi_bulan', s.bulanKoreksi);
