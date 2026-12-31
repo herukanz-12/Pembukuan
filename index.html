@@ -225,6 +225,45 @@
         }
         /* Cincin progres trip */
         html body #dash-trip-ring-wrap { border-radius: 9999px; box-shadow: var(--clay-sm); }
+
+        /* ===== Item daftar jadi kotak terpisah ===== */
+        html body #view-dashboard .rounded-3xl.divide-y,
+        html body #input-menu-grid .divide-y,
+        html body #saldo-detail-grid,
+        html body #saldo-detail-grid-custom,
+        html body #view-monitor div:has(> #maintenance-status-list),
+        html body #riwayat-list-container > div,
+        html body #log-transaksi-list-container > div,
+        html body #riwayat-sedekah-list-container > div,
+        html body #riwayat-tabungan-list-container > div,
+        html body #grafik-daftar {
+            background: transparent !important; box-shadow: none !important; border-color: transparent !important;
+            padding-left: 0 !important; padding-right: 0 !important;
+        }
+        html body #maintenance-status-list:not(.hidden),
+        html body #view-dashboard .rounded-3xl.divide-y:not(.hidden),
+        html body #input-menu-grid .divide-y:not(.hidden),
+        html body #saldo-detail-grid:not(.hidden),
+        html body #saldo-detail-grid-custom:not(.hidden),
+        html body #riwayat-list-container .divide-y:not(.hidden),
+        html body #log-transaksi-list-container .divide-y:not(.hidden),
+        html body #riwayat-sedekah-list-container .divide-y:not(.hidden),
+        html body #riwayat-tabungan-list-container .divide-y:not(.hidden),
+        html body #grafik-daftar .divide-y:not(.hidden) { display: flex; flex-direction: column; gap: 16px; padding-top: 6px; }
+        html body #maintenance-status-list > *,
+        html body #view-dashboard .rounded-3xl.divide-y > *,
+        html body #input-menu-grid .divide-y > *,
+        html body #saldo-detail-grid > *,
+        html body #saldo-detail-grid-custom > *,
+        html body #riwayat-list-container .divide-y > *,
+        html body #log-transaksi-list-container .divide-y > *,
+        html body #riwayat-sedekah-list-container .divide-y > *,
+        html body #riwayat-tabungan-list-container .divide-y > *,
+        html body #grafik-daftar .divide-y > * {
+            background-color: var(--clay-card); box-shadow: var(--clay); border: 0 !important;
+            border-radius: 1.75rem; padding: 14px 16px !important; margin: 0 !important;
+        }
+        html body #view-monitor label[for="km_sekarang"] { box-shadow: var(--clay-warna); border-color: transparent; border-radius: 1.75rem; }
 </style>
 </head>
 <body class="bg-slate-50 dark:bg-bgDark text-slate-800 dark:text-slate-200 font-sans transition-colors duration-500 pb-28 min-h-screen relative bg-grid">
@@ -2600,7 +2639,7 @@
             } catch (e) { console.error('terapkanSaldoDariRespons gagal', e); }
         }
 
-        const VERSI_APP = 'v3.17.1';
+        const VERSI_APP = 'v3.17.2';
         document.addEventListener('DOMContentLoaded', () => {
             const el = document.getElementById('versi-app-label');
             if (el) el.textContent = VERSI_APP;
