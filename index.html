@@ -931,7 +931,7 @@
                 <div class="space-y-3">
                     <div>
                         <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1.5">Jenis Servis</label>
-                        <select id="maint_jenis" class="w-full bg-slate-50 dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-sm text-slate-800 dark:text-white font-bold outline-none focus:ring-1 focus:ring-red-400">
+                        <select id="maint_jenis" onchange="hitungJarakMaintenance()" class="w-full bg-slate-50 dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-sm text-slate-800 dark:text-white font-bold outline-none focus:ring-1 focus:ring-red-400">
                             <option value="Ganti Oli">Ganti Oli</option>
                             <option value="Ganti Oli Gardan">Ganti Oli Gardan</option>
                             <option value="Ganti Busi">Ganti Busi</option>
@@ -945,19 +945,19 @@
                         </select>
                     </div>
 
-                    <div class="grid grid-cols-2 gap-3">
-                        <div>
+                    <div class="grid grid-cols-1 gap-3">
+                        <div class="hidden">
                             <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1.5">KM Awal</label>
                             <input type="number" id="maint_km_awal" oninput="hitungJarakMaintenance()" class="w-full bg-slate-50 dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-sm text-slate-800 dark:text-white font-bold outline-none focus:ring-1 focus:ring-red-400" placeholder="15000">
                         </div>
                         <div>
-                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1.5">KM Akhir</label>
-                            <input type="number" id="maint_km_akhir" oninput="hitungJarakMaintenance()" class="w-full bg-slate-50 dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-sm text-slate-800 dark:text-white font-bold outline-none focus:ring-1 focus:ring-red-400" placeholder="17000">
+                            <label class="text-[10px] font-bold text-slate-500 uppercase block mb-1.5">KM saat servis</label>
+                            <input type="number" id="maint_km_akhir" oninput="hitungJarakMaintenance()" class="w-full bg-slate-50 dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-sm text-slate-800 dark:text-white font-bold outline-none focus:ring-1 focus:ring-red-400" placeholder="Angka odometer">
                         </div>
                     </div>
 
                     <div id="maint_jarak_info" class="hidden text-[10px] font-bold text-slate-500 bg-slate-50 dark:bg-bgDark rounded-xl p-2.5 text-center border border-slate-100 dark:border-white/5">
-                        Jarak tempuh: <span id="maint_jarak_text" class="text-red-500">0</span> km
+                        <span id="maint_jarak_text" class="text-red-500"></span>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
@@ -2847,7 +2847,7 @@
             } catch (e) { console.error('terapkanSaldoDariRespons gagal', e); }
         }
 
-        const VERSI_APP = 'v3.19.8';
+        const VERSI_APP = 'v3.22.0';
         document.addEventListener('DOMContentLoaded', () => {
             const el = document.getElementById('versi-app-label');
             if (el) el.textContent = VERSI_APP;
@@ -3067,24 +3067,16 @@
         // menekan tombol Simpan Servis. Perhitungan pastinya tetap dilakukan lagi
         // di backend (simpanMaintenance() di code.gs).
         function hitungJarakMaintenance() {
-            let kmAwal = getVal('maint_km_awal');
-            let kmAkhir = getVal('maint_km_akhir');
-            let info = document.getElementById('maint_jarak_info');
-            let text = document.getElementById('maint_jarak_text');
-
-            if (kmAwal > 0 && kmAkhir > 0) {
-                let jarak = kmAkhir - kmAwal;
-                info.classList.remove('hidden');
-                if (jarak < 0) {
-                    text.innerText = "Error: KM Akhir < KM Awal";
-                    text.className = "text-red-500 font-bold";
-                } else {
-                    text.innerText = jarak.toLocaleString('id-ID');
-                    text.className = "text-red-500";
-                }
-            } else {
-                info.classList.add('hidden');
-            }
+            const jenis = getStr('maint_jenis');
+            const km = getVal('maint_km_akhir');
+            const lalu = Number((window.maintenanceTerakhir[jenis] || {}).kmAkhir) || 0;
+            // KM Awal = KM servis sebelumnya, tidak perlu diketik
+            document.getElementById('maint_km_awal').value = (lalu > 0 && lalu < km) ? lalu : '';
+            const batas = (BATAS_SERVIS_MONITOR[jenis] || {}).batas || 0;
+            const info = document.getElementById('maint_jarak_info');
+            info.classList.toggle('hidden', !(km > 0 && batas > 0));
+            document.getElementById('maint_jarak_text').innerText = 'Servis berikutnya di ' +
+                (km + batas).toLocaleString('id-ID') + ' km (tiap ' + batas.toLocaleString('id-ID') + ' km)';
         }
 
         // Kirim 1 catatan servis baru ke sheet MaintenanceMotor (action:
@@ -3110,7 +3102,7 @@
                 return;
             }
             if (kmAwal === 0 && kmAkhir === 0 && biaya === 0) {
-                showToast("Isi minimal KM Akhir atau Biaya servis!");
+                showToast("Isi minimal KM saat servis atau Biaya servis!");
                 return;
             }
 
