@@ -14,7 +14,7 @@
     <!-- PWA Setup -->
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="./icon-192.png">
-    <meta name="theme-color" content="#0B1120">
+    <meta name="theme-color" content="#1a2033">
     <link rel="apple-touch-icon" href="./icon-192.png">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -122,6 +122,101 @@
         .animate-fade-in {
             animation: fadeInSlide 0.3s ease-out forwards;
         }
+    </style>
+
+    <!-- ===== TEMA CLAYMORPHISM (hapus blok ini untuk kembali ke tampilan lama) ===== -->
+    <style id="tema-clay">
+        :root {
+            --clay-bg: #e6ecf7; --clay-card: #f7f9ff; --clay-well: #e9eefa;
+            --clay: 10px 12px 24px rgba(112,128,170,.30), inset -5px -6px 12px rgba(128,145,190,.20), inset 5px 6px 12px rgba(255,255,255,.95);
+            --clay-sm: 4px 6px 12px rgba(112,128,170,.28), inset -3px -3px 6px rgba(128,145,190,.20), inset 3px 3px 6px rgba(255,255,255,.95);
+            --clay-in: inset 4px 4px 9px rgba(112,128,170,.28), inset -4px -4px 9px rgba(255,255,255,.95);
+            --clay-warna: 8px 12px 22px rgba(60,75,120,.30), inset -6px -7px 14px rgba(0,0,0,.18), inset 6px 7px 14px rgba(255,255,255,.34);
+            --clay-warna-sm: 3px 5px 10px rgba(60,75,120,.30), inset -3px -3px 7px rgba(0,0,0,.18), inset 3px 3px 7px rgba(255,255,255,.38);
+        }
+        html.dark {
+            --clay-bg: #1a2033; --clay-card: #252d46; --clay-well: #1e253a;
+            --clay: 10px 12px 24px rgba(0,0,0,.45), inset -5px -6px 12px rgba(0,0,0,.32), inset 4px 5px 10px rgba(255,255,255,.08);
+            --clay-sm: 4px 6px 12px rgba(0,0,0,.40), inset -3px -3px 6px rgba(0,0,0,.32), inset 3px 3px 6px rgba(255,255,255,.09);
+            --clay-in: inset 4px 4px 9px rgba(0,0,0,.45), inset -3px -3px 8px rgba(255,255,255,.06);
+            --clay-warna: 8px 12px 22px rgba(0,0,0,.45), inset -6px -7px 14px rgba(0,0,0,.25), inset 5px 6px 12px rgba(255,255,255,.22);
+            --clay-warna-sm: 3px 5px 10px rgba(0,0,0,.40), inset -3px -3px 7px rgba(0,0,0,.22), inset 3px 3px 7px rgba(255,255,255,.28);
+        }
+
+        /* Latar */
+        html body, html body #splash-screen, html body #layar-kunci { background-color: var(--clay-bg) !important; }
+        html body.bg-grid { background-image: none !important; }
+        html body #view-input > .sticky { background-color: var(--clay-bg) !important; backdrop-filter: none; }
+
+        /* Kartu */
+        html body [class*="dark:bg-cardDark"].bg-white {
+            background-color: var(--clay-card) !important; box-shadow: var(--clay) !important;
+        }
+        html body [class*="dark:bg-cardDark"].bg-white:not(.border-l-4) { border-color: transparent !important; }
+        html body [class*="dark:bg-cardDark"][class*="rounded-[2rem]"],
+        html body [class*="dark:bg-cardDark"].rounded-3xl { border-radius: 2.25rem !important; }
+        html body [class*="dark:bg-cardDark"].rounded-2xl { border-radius: 1.6rem !important; }
+
+        /* Tombol kecil & tombol segmen */
+        html body button[class*="dark:bg-cardDark"].bg-white.rounded-xl,
+        html body button.arus-tab.bg-white, html body button.grafik-rentang.bg-white,
+        html body button.riwayat-subtab-btn.bg-white, html body button.log-arus-btn.bg-white { box-shadow: var(--clay-sm) !important; }
+        html body header button, html body .log-row span button, html body #btn-rincian-bulan-prev, html body #btn-rincian-bulan-next {
+            background-color: var(--clay-card) !important; box-shadow: var(--clay-sm) !important; border-color: transparent !important;
+        }
+
+        /* Wadah segmen, kotak isian: tampak cekung */
+        html body .flex.rounded-2xl.p-1[class*="bg-slate-100"],
+        html body [class*="dark:bg-bgDark"].bg-slate-50:not(body):not(#splash-screen):not(#layar-kunci),
+        html body input[class*="border-slate-200"]:not([type="checkbox"]),
+        html body select[class*="border-slate-200"],
+        html body textarea,
+        html body #input-kunci,
+        html body div.p-1[class*="dark:bg-bgDark"] {
+            background-color: var(--clay-well) !important; box-shadow: var(--clay-in) !important; border-color: transparent !important;
+        }
+        html body input:focus, html body select:focus, html body textarea:focus { outline: 2px solid rgba(16,185,129,.55) !important; outline-offset: 1px; }
+        html body input.border-b:focus { outline: none !important; }
+
+        /* Kotak logo */
+        html body .bg-gradient-to-br.from-brand.w-10, html body .bg-gradient-to-br.from-brand.w-16 { box-shadow: var(--clay-warna-sm) !important; }
+
+        /* Kartu berwarna */
+        html body .bg-digital-card, html body [class*="bg-[#0f172a]"], html body #alert-pajak,
+        html body .bg-gradient-to-br.rounded-2xl.p-5 {
+            box-shadow: var(--clay-warna) !important; border-color: transparent !important;
+        }
+        html body [class*="bg-[#0f172a]"] { background-color: #2b3556 !important; border-radius: 2.5rem !important; }
+        html.dark body [class*="bg-[#0f172a]"] { background-color: #2a3352 !important; }
+
+        /* Tombol aksi berwarna: empuk & tertekan */
+        html body button.bg-brand, html body button.bg-red-500, html body button.bg-amber-500, html body button.bg-green-500 {
+            box-shadow: var(--clay-warna-sm) !important; border-color: transparent !important; border-radius: 1.5rem;
+        }
+        html body button { transition: transform .15s ease, box-shadow .15s ease; }
+        html body button:active:not(:disabled) { transform: scale(.97); }
+        html body button.bg-brand:active, html body button.bg-red-500:active, html body button.bg-amber-500:active, html body header button:active {
+            box-shadow: inset 4px 5px 10px rgba(0,0,0,.25) !important;
+        }
+
+        /* Ikon bulat empuk */
+        html body .w-9.h-9, html body .w-10.h-10, html body .w-11.h-11 { border-radius: 1.1rem; }
+        html body span[class*="/10"].w-9, html body span[class*="/10"].w-10, html body div[class*="/10"].w-9,
+        html body div[class*="/10"].w-10, html body div[class*="/10"].w-11, html body span[class*="/10"].w-11 { box-shadow: var(--clay-sm); }
+
+        /* Batang progres */
+        html body .h-2.rounded-full, html body .h-1\.5.rounded-full { box-shadow: inset 2px 2px 4px rgba(0,0,0,.18); }
+        html body .progress-bar-fill { box-shadow: inset 0 2px 2px rgba(255,255,255,.45), inset 0 -2px 2px rgba(0,0,0,.18); }
+
+        /* Header, navigasi, toast */
+        html body header {
+            background-color: var(--clay-card) !important; border-color: transparent !important;
+            border-radius: 0 0 2rem 2rem; box-shadow: var(--clay) !important;
+        }
+        html body nav > div { background-color: var(--clay-card) !important; border-color: transparent !important; box-shadow: var(--clay) !important; border-radius: 2.25rem; }
+        html body #nav-indicator { background-color: var(--clay-well) !important; box-shadow: var(--clay-in); }
+        html body nav .w-14.h-14 { border-color: var(--clay-card) !important; box-shadow: var(--clay-warna-sm) !important; border-radius: 9999px; }
+        html body #toast { border-radius: 1.75rem; box-shadow: var(--clay-warna) !important; }
     </style>
 </head>
 <body class="bg-slate-50 dark:bg-bgDark text-slate-800 dark:text-slate-200 font-sans transition-colors duration-500 pb-28 min-h-screen relative bg-grid">
@@ -2497,7 +2592,7 @@
             } catch (e) { console.error('terapkanSaldoDariRespons gagal', e); }
         }
 
-        const VERSI_APP = 'v3.16.3';
+        const VERSI_APP = 'v3.17.0';
         document.addEventListener('DOMContentLoaded', () => {
             const el = document.getElementById('versi-app-label');
             if (el) el.textContent = VERSI_APP;
