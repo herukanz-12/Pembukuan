@@ -655,7 +655,25 @@
 
                 <div id="panel-masuk-keluar" class="input-panel hidden">
 
-                <details class="mb-3 group">
+                <div id="input-order" class="bg-white dark:bg-cardDark rounded-[2rem] border border-slate-100 dark:border-white/5 shadow-glass p-5 mb-3 space-y-3">
+<h3 class="text-base font-bold text-slate-800 dark:text-white">Input Order</h3>
+<div class="grid grid-cols-2 gap-3">
+<select id="io_layanan" onchange="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"><option>GoRide</option><option>GoFood</option><option>GoMart</option><option>GoShop</option><option>GoSend</option></select>
+<select id="io_bayar" onchange="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"><option value="cash">Cash</option><option value="gopay">GoPay</option><option value="campur">Cash + GoPay</option></select>
+</div>
+<div id="io_box_cash"><label for="io_cash" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Pelanggan bayar cash</label>
+<input type="number" inputmode="numeric" id="io_cash" oninput="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
+<div id="io_box_gopay"><label for="io_gopay" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Dibayar GoPay</label>
+<input type="number" inputmode="numeric" id="io_gopay" oninput="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
+<div id="io_box_talangan"><label for="io_talangan" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Bayar ke resto/toko</label>
+<input type="number" inputmode="numeric" id="io_talangan" oninput="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
+<div id="io_box_bersih"><label for="io_bersih" class="text-[13px] font-bold block mb-1 text-slate-600 dark:text-slate-300">Pendapatan bersih</label>
+<input type="number" inputmode="numeric" id="io_bersih" oninput="ioTampil()" class="w-full bg-white dark:bg-bgDark border border-slate-200 dark:border-white/10 rounded-xl p-3 text-lg font-bold text-slate-800 dark:text-white outline-none focus:border-brand"></div>
+<p id="io_ringkas" class="text-[13px] font-bold text-slate-600 dark:text-slate-300"></p>
+<button type="button" onclick="ioSimpan()" class="w-full py-4 rounded-2xl bg-brand text-white font-bold text-base active:scale-[0.98] transition">Simpan Order</button>
+</div>
+
+                <details class="hidden">
                     <summary class="cursor-pointer list-none flex items-center gap-3 bg-amber-500/10 border border-amber-500/30 rounded-2xl p-4 active:scale-[0.99] transition [&::-webkit-details-marker]:hidden">
                         <span class="w-10 h-10 rounded-xl bg-amber-500/20 flex items-center justify-center text-amber-500 shrink-0"><i class="fa-solid fa-bolt"></i></span>
                         <span class="flex-1 min-w-0">
@@ -2112,6 +2130,71 @@
             simpanDraftForm();
         }
 
+        // --- INPUT ORDER: 1 order = 1 kali simpan ---
+        function ioHitung() {
+            const layanan = getStr('io_layanan'), bayar = getStr('io_bayar');
+            const ride = layanan === 'GoRide' || layanan === 'GoSend';
+            const h = { layanan, bayar, ride, cash: 0, gopay: 0, potongan: 0, talangan: 0, lengkap: false };
+            if (bayar !== 'gopay') h.cash = getVal('io_cash');
+            if (bayar === 'campur') h.gopay = getVal('io_gopay');
+            if (bayar === 'gopay') h.gopay = getVal('io_bersih') + (ride ? 0 : getVal('io_talangan'));
+            if (!ride) h.talangan = getVal('io_talangan');
+            // Potongan otomatis hanya untuk GoRide/GoSend: uang dari pelanggan dikurangi pendapatan bersih.
+            if (ride && bayar !== 'gopay' && getVal('io_bersih') > 0) h.potongan = Math.max(0, h.cash + h.gopay - getVal('io_bersih'));
+            h.lengkap = bayar === 'gopay' ? getVal('io_bersih') > 0
+                : h.cash > 0 && (bayar !== 'campur' || h.gopay > 0) && (ride ? getVal('io_bersih') > 0 : h.talangan > 0);
+            return h;
+        }
+        function ioTampil() {
+            const h = ioHitung();
+            const tampil = (id, ya) => document.getElementById(id).classList.toggle('hidden', !ya);
+            tampil('io_box_cash', h.bayar !== 'gopay');
+            tampil('io_box_gopay', h.bayar === 'campur');
+            // GoFood/Mart/Shop bayar GoPay: cukup pendapatan bersih.
+            tampil('io_box_talangan', !h.ride && h.bayar !== 'gopay');
+            tampil('io_box_bersih', h.ride || h.bayar === 'gopay');
+            if (h.bayar === 'gopay' && !h.ride) { h.talangan = 0; h.gopay = getVal('io_bersih'); }
+            const driver = h.gopay - h.potongan - h.talangan;
+            document.getElementById('io_ringkas').textContent = h.lengkap
+                ? 'Cash +' + formatRp(h.cash) + ' · GoPay Driver ' + (driver < 0 ? '−' : '+') + formatRp(Math.abs(driver)) + ' · Pemasukan ' + formatRp(h.cash + h.gopay - h.potongan - h.talangan)
+                : '';
+        }
+        function ioKosongkan() {
+            ['io_cash', 'io_gopay', 'io_talangan', 'io_bersih'].forEach(id => document.getElementById(id).value = '');
+            ioTampil();
+        }
+        async function ioSimpan() {
+            if (window.__sedangSimpanData) { showToast('Sedang menyimpan, tunggu sebentar...'); return; }
+            if (adaTransaksiBelumDisimpan()) { showToast('Masih ada isian belum disimpan. Simpan atau reset dulu.'); return; }
+            // Isian talangan yang tersembunyi tidak boleh ikut dihitung.
+            const lay = getStr('io_layanan');
+            if (getStr('io_bayar') === 'gopay') document.getElementById('io_talangan').value = '';
+            const h = ioHitung();
+            if (!h.lengkap) { showToast('Lengkapi angka order dulu'); return; }
+            const set = (id, v) => { document.getElementById(id).value = v; };
+            const dompetAsal = {};
+            const setDompet = (id, v) => { const el = document.getElementById(id); dompetAsal[id] = el.value; el.value = v; };
+            set('in_trip', ''); set('in_bid_bersih', ''); set('in_bid_order', ''); set('out_talangan_order', ''); set('out_potongan_gojek_order', '');
+            if (h.cash > 0) {
+                set('in_bid', h.cash); setDompet('dompet_in_bid', 'cash');
+                if (h.gopay > 0) { set('in_bid_sisa', h.gopay); setDompet('dompet_in_bid_sisa', 'gopay_driver'); }
+            } else {
+                set('in_bid', h.gopay); setDompet('dompet_in_bid', 'gopay_driver');
+            }
+            if (h.potongan > 0) { set('out_potongan_gojek', h.potongan); setDompet('dompet_out_potongan_gojek', 'gopay_driver'); }
+            if (h.talangan > 0) { set('out_talangan', h.talangan); setDompet('dompet_out_talangan', 'gopay_driver'); }
+            window.__tagOrder = lay + ' · ' + ({ cash: 'Cash', gopay: 'GoPay', campur: 'Cash + GoPay' })[h.bayar];
+            calculateRealtime();
+            await simpanData();
+            // Form kosong = tersimpan (atau masuk antrian offline). Kalau gagal, isian tetap ada.
+            if (!adaTransaksiBelumDisimpan()) {
+                Object.keys(dompetAsal).forEach(id => { document.getElementById(id).value = dompetAsal[id]; });
+                ioKosongkan();
+                calculateRealtime();
+            }
+        }
+        document.addEventListener('DOMContentLoaded', ioTampil);
+
         // --- SHORTCUT PESANAN TUNAI (GoFood/GoShop) ---
         // 1x isi: Tagih Tunai -> field Bid (dompet Cash), Talangan -> field Talangan
         // Pesanan (dompet pilihan). Order ke-2 dst di hari yang sama otomatis
@@ -2676,7 +2759,7 @@
             } catch (e) { console.error('terapkanSaldoDariRespons gagal', e); }
         }
 
-        const VERSI_APP = 'v3.18.1';
+        const VERSI_APP = 'v3.19.0';
         document.addEventListener('DOMContentLoaded', () => {
             const el = document.getElementById('versi-app-label');
             if (el) el.textContent = VERSI_APP;
@@ -5358,6 +5441,7 @@
         }
 
         function resetForm() {
+            window.__tagOrder = '';
             window.__semuaIsian = false;
             const inputs = ['in_bid', 'in_parkir', 'in_bid_sisa', 'in_bid_order', 'ket_out_makan', 'ket_out_minum', 'ket_out_kuota', 'ket_out_rokok', 'ket_out_bensin', 'ket_out_ganti_oli_mesin', 'ket_out_oli_gardan', 'ket_out_servis_motor', 'in_bid_bersih', 'in_tips', 'in_trip', 'out_makan', 'out_minum', 'out_kuota', 'out_rokok', 'out_bensin', 'out_potongan_gojek', 'out_potongan_gojek_order', 'out_talangan', 'out_talangan_order', 'out_ganti_oli_mesin', 'out_oli_gardan', 'out_servis_motor', 'out_servis', 'out_oli', 'out_sparepart'];
             inputs.forEach(id => document.getElementById(id).value = '');
@@ -5468,6 +5552,7 @@
             let detailTransaksi = [];
             const tambahDetail = (tipe, kategori, keterangan, nominal, dompet) => {
                 if (nominal > 0) {
+                    if (window.__tagOrder && ['Bid', 'Bid non-tunai', 'Potongan Gojek', 'Talangan Pesanan'].includes(kategori)) keterangan = window.__tagOrder;
                     detailTransaksi.push({ tipe, kategori, keterangan, nominal, dompet, kode: buatKodeTransaksi(tipe) });
                 }
             };
