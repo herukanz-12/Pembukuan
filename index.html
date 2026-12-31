@@ -2,7 +2,7 @@
 <html lang="id" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Buku OjolKu</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -270,7 +270,7 @@
         html body .font-medium { font-weight: 700; }
         html body .font-semibold { font-weight: 700; }
         html body .font-bold { font-weight: 800; }
-        html body .text-\[9px\] { font-size: 10.5px; }
+        html body .text-\[9px\] { font-size: 11px; }
         html body .text-\[10px\] { font-size: 11.5px; }
         html body .text-\[11px\] { font-size: 12px; }
 
@@ -2676,7 +2676,7 @@
             } catch (e) { console.error('terapkanSaldoDariRespons gagal', e); }
         }
 
-        const VERSI_APP = 'v3.18.0';
+        const VERSI_APP = 'v3.18.1';
         document.addEventListener('DOMContentLoaded', () => {
             const el = document.getElementById('versi-app-label');
             if (el) el.textContent = VERSI_APP;
@@ -5942,7 +5942,7 @@
             for (let v = yMin; v <= yMax + langkah / 2; v += langkah) {
                 const yy = y(v).toFixed(1);
                 svg += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + yy + '" y2="' + yy + '" class="' + (Math.abs(v) < 1e-6 ? 'stroke-slate-400' : 'stroke-slate-200 dark:stroke-white/10') + '" stroke-width="' + (Math.abs(v) < 1e-6 ? 1 : 0.6) + '"/>';
-                svg += '<text x="' + (padL - 4) + '" y="' + (Number(yy) + 3) + '" text-anchor="end" font-size="9" class="fill-slate-400">' + ringkasRp(v) + '</text>';
+                svg += '<text x="' + (padL - 4) + '" y="' + (Number(yy) + 3) + '" text-anchor="end" font-size="11" class="fill-slate-400">' + ringkasRp(v) + '</text>';
             }
             // sorot bulan terpilih
             svg += '<rect x="' + (padL + slot * grafikBulanTerpilih).toFixed(1) + '" y="' + padT + '" width="' + slot.toFixed(1) + '" height="' + ph + '" rx="4" class="fill-slate-100 dark:fill-white/5"/>';
@@ -5960,8 +5960,8 @@
             const tiapBerapa = n > 12 ? Math.ceil(n / 10) : 1;
             grafikData.forEach((b, i) => {
                 if (i % tiapBerapa !== 0 && i !== n - 1) return;
-                svg += '<text x="' + cx(i).toFixed(1) + '" y="' + (H - 18) + '" text-anchor="middle" font-size="9" class="' + (i === grafikBulanTerpilih ? 'fill-slate-800 dark:fill-white font-bold' : 'fill-slate-400') + '">' + b.singkat + '</text>';
-                if (i === 0 || b.bulan === 0) svg += '<text x="' + cx(i).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="8" class="fill-slate-400">' + b.tahun + '</text>';
+                svg += '<text x="' + cx(i).toFixed(1) + '" y="' + (H - 18) + '" text-anchor="middle" font-size="11" class="' + (i === grafikBulanTerpilih ? 'fill-slate-800 dark:fill-white font-bold' : 'fill-slate-400') + '">' + b.singkat + '</text>';
+                if (i === 0 || b.bulan === 0) svg += '<text x="' + cx(i).toFixed(1) + '" y="' + (H - 7) + '" text-anchor="middle" font-size="11" class="fill-slate-400">' + b.tahun + '</text>';
             });
             grafikData.forEach((b, i) => {
                 svg += '<rect x="' + (padL + slot * i).toFixed(1) + '" y="' + padT + '" width="' + slot.toFixed(1) + '" height="' + (ph + 22) + '" fill="transparent" style="cursor:pointer" onclick="pilihBulanGrafik(' + i + ')"/>';
